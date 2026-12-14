@@ -1,0 +1,38 @@
+name: Deploy Quartz site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # 需要完整 git 歷史，才能顯示建立/修改日期
+      - uses: quartz-community/action@v1
+        with:
+          # 網站網址：預設為 <帳號>.github.io/<repo名稱>
+          # 之後若綁自訂網域，改成例如 blog.example.com
+          base-url: ${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,25 @@
+# 只寫「與預設不同」的設定，其餘沿用 Quartz 預設
+extends: default
+
+configuration:
+  pageTitle: 我的部落格
+  locale: zh-TW
+  theme:
+    typography:
+      header: Noto Sans TC
+      body: Noto Sans TC
+      code: IBM Plex Mono
+
+plugins:
+  # 使用 github.io 網址時不需要 CNAME；之後綁自訂網域再改成 true
+  - source: "@quartz-community/cname"
+    enabled: false
+  # 在每篇文章標題下方顯示標籤
+  - source: "@quartz-community/tag-list"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 30
+  # 想用 draft: true 控制發佈？取消下面兩行的註解（需搭配 publish: true）
+  # - source: "@quartz-community/explicit-publish"
+  #   enabled: true

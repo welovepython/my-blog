@@ -1,0 +1,6 @@
+node_modules/
+public/
+.quartz/
+.DS_Store
+content/.obsidian/workspace.json
+content/.obsidian/workspace-mobile.json
